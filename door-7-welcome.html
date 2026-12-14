@@ -80,7 +80,33 @@ alt="Door 7 Welcome and Listening Plaque">
 <p>🎧 For the best listening experience,
 we recommend using earphones at a comfortable volume.</p>
 
-<div class="video-container">
+<div id="mysteryOpening"
+style="background:#fce3e7;
+border:3px double #d7ad65;
+border-radius:15px;
+padding:35px 15px;
+margin:20px auto;">
+
+<p>THE SELF-LOVE SANCTUARY</p>
+
+<h2>THE MESSAGE IS IN THE MUSIC</h2>
+
+<div style="font-size:65px;">🎧</div>
+
+<h2>A message is waiting for you.</h2>
+
+<p><em>Open your heart. Listen attentively.</em></p>
+
+<button class="button" type="button"
+style="cursor:pointer;"
+onclick="beginListening()">
+BEGIN MY LISTENING EXPERIENCE
+</button>
+
+</div>
+
+<div id="musicPlayer"
+class="video-container" hidden>
 
 <iframe
 id="sanctuaryPlayer"
@@ -100,11 +126,6 @@ Feel its meaning.</em></p>
 Discover the message.<br>
 Find your connection.</p>
 
-<a class="button"
-href="https://www.youtube.com/watch?v=atSq73pg8jo"
-target="_blank" rel="noopener noreferrer">
-Listen on YouTube
-</a>
 
 </div>
 
@@ -133,6 +154,15 @@ I have finished listening
 </div>
 
 <script>
+function beginListening() {
+    document.getElementById("mysteryOpening").hidden = true;
+    document.getElementById("musicPlayer").hidden = false;
+
+    if (player && typeof player.playVideo === "function") {
+        player.playVideo();
+    }
+}
+
 function showJourneyButton() {
     document.getElementById("journeySection").hidden = false;
     document.getElementById("manualContinue").hidden = true;
