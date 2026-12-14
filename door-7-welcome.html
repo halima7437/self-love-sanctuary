@@ -83,7 +83,8 @@ we recommend using earphones at a comfortable volume.</p>
 <div class="video-container">
 
 <iframe
-src="https://www.youtube.com/embed/atSq73pg8jo"
+id="sanctuaryPlayer"
+src="https://www.youtube.com/embed/atSq73pg8jo?enablejsapi=1&origin=https%3A%2F%2Fhalima7437.github.io"
 title="The Self-Love Sanctuary Theme Song"
 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 referrerpolicy="strict-origin-when-cross-origin"
@@ -110,6 +111,48 @@ Listen on YouTube
 <p>Peace and Love, Family. Welcome Home.</p>
 
 </div>
+<div id="journeySection" hidden
+style="text-align:center; margin:25px auto;">
 
+<p>Your next musical discovery awaits you.</p>
+
+<button class="button" type="button"
+onclick="alert('Our musical card room is coming soon!')">
+CONTINUE MY JOURNEY
+</button>
+
+</div>
+
+<div id="manualContinue" style="margin:20px auto;">
+<button type="button"
+style="background:none; border:none; color:#862d53;
+text-decoration:underline; cursor:pointer; font-size:16px;"
+onclick="showJourneyButton()">
+I have finished listening
+</button>
+</div>
+
+<script>
+function showJourneyButton() {
+    document.getElementById("journeySection").hidden = false;
+    document.getElementById("manualContinue").hidden = true;
+}
+
+var player;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player("sanctuaryPlayer", {
+        events: {
+            "onStateChange": function(event) {
+                if (event.data === YT.PlayerState.ENDED) {
+                    showJourneyButton();
+                }
+            }
+        }
+    });
+}
+</script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
