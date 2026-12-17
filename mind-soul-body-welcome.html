@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Mind, Soul & Body Experience</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #fff0e8;
+  color: #862d53;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.sanctuary {
+  max-width: 750px;
+  margin: auto;
+}
+
+.plaque {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-sizing: border-box;
+  border: 3px solid #d7ad65;
+  box-shadow: 0 5px 20px #00000030;
+}
+
+button {
+  background: #862d53;
+  color: #fff4dc;
+  border: 2px solid #d7ad65;
+  border-radius: 30px;
+  padding: 16px 25px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 15px auto;
+  max-width: 100%;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+audio {
+  width: 100%;
+  max-width: 500px;
+  margin: 10px auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<main class="sanctuary">
+
+<h1>Peace and Love — Welcome Home</h1>
+
+<img
+  class="plaque"
+  src="MIND%20SOUL%20BODY%20WELCOME.png"
+  alt="The Mind, Soul and Body Experience Welcome Plaque">
+
+<button id="listenButton" onclick="beginWelcome()">
+  🎧 LISTEN TO YOUR WELCOME MESSAGE
+</button>
+
+<div id="audioSection" hidden>
+
+<p class="message">
+  Allow yourself a moment to unwind.
+</p>
+
+<audio id="welcomeVoice" controls preload="metadata">
+  <source src="mind-soul-body-welcome.mp3" type="audio/mpeg">
+  Your browser does not support audio playback.
+</audio>
+
+<p id="audioStatus" role="status"></p>
+
+</div>
+
+<div id="welcomeComplete" hidden>
+
+<h2>Let the music speak.</h2>
+<h2>Let your heart listen.</h2>
+<h2>Let your voice be heard.</h2>
+
+<p>Peace and Love, Family. Welcome Home.</p>
+
+<button onclick="beginWelcome()">
+  LISTEN AGAIN
+</button>
+
+</div>
+
+</main>
+
+<script>
+const voice = document.getElementById("welcomeVoice");
+
+function beginWelcome() {
+  document.getElementById("audioSection").hidden = false;
+  document.getElementById("welcomeComplete").hidden = true;
+  document.getElementById("listenButton").hidden = true;
+  document.getElementById("audioStatus").textContent = "";
+
+  voice.currentTime = 0;
+
+  voice.play().catch(function() {
+    document.getElementById("audioStatus").textContent =
+      "Please press play on the audio player.";
+  });
+}
+
+voice.addEventListener("ended", function() {
+  document.getElementById("welcomeComplete").hidden = false;
+});
+
+voice.addEventListener("error", function() {
+  document.getElementById("audioStatus").textContent =
+    "The welcome audio could not be loaded.";
+});
+</script>
+
+</body>
+</html>
