@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Voices of the Sanctuary</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg,#fff0e8,#f9d5df,#fff4d5);
+  color: #862d53;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+}
+.panel {
+  background: #fff9ef;
+  border: 3px solid #d7ad65;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px auto;
+}
+button, .button {
+  display: inline-block;
+  box-sizing: border-box;
+  background: #862d53;
+  color: white;
+  border: 2px solid #d7ad65;
+  border-radius: 30px;
+  padding: 15px 22px;
+  margin: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+video {
+  width: 100%;
+  max-height: 480px;
+  background: #24151d;
+  border-radius: 15px;
+}
+[hidden] {
+  display: none !important;
+}
+#timer {
+  font-size: 24px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>THE VOICES OF THE SANCTUARY</h1>
+<h2>LET YOUR VOICE BE HEARD</h2>
+
+<p>Every voice has a story.</p>
+<p>Every song carries a message.</p>
+<p>Your expression may become an inspiration to someone else.</p>
+
+<div class="panel">
+<h2>YOUR RESPONSE MATTERS!</h2>
+<p>Sing • Rap • Drum • Dance • Poetry • Reflect</p>
+<p>Share your one-minute response.</p>
+
+<button id="recordButton" onclick="startRecording()">
+🎥 RECORD MY RESPONSE
+</button>
+
+<button id="uploadButton" onclick="document.getElementById('fileInput').click()">
+📁 UPLOAD MY RESPONSE
+</button>
+
+<input type="file" id="fileInput" accept="video/*" hidden>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="recordingArea" hidden>
+<video id="camera" autoplay muted playsinline></video>
+<p id="timer">00:00 / 01:00</p>
+<button onclick="stopRecording()">STOP RECORDING</button>
+</div>
+</div>
+
+<div class="panel" id="previewArea" hidden>
+<h2>PREVIEW YOUR RESPONSE</h2>
+<video id="preview" controls playsinline></video>
+<p>Watch your response before sharing it.</p>
+
+<button onclick="saveResponse()">
+SAVE MY VIDEO
+</button>
+
+<button onclick="startOver()">
+START OVER
+</button>
+
+<h2>SHARE YOUR VOICE</h2>
+
+<p>Save your video first. Then open your email and attach your saved video to the message.</p>
+
+<p>Please submit only videos you have permission to share. Publication requires separate approval and permission.</p>
+
+<label>
+<input type="checkbox" id="permission">
+I give the Sanctuary permission to review my submitted video.
+</label>
+
+<br>
+
+<button id="sendButton" onclick="sendResponse()" disabled>
+SEND MY RESPONSE FOR REVIEW
+</button>
+
+<p>sisterhalimas@yahoo.com</p>
+<p>Nothing is automatically published.</p>
+</div>
+
+<a class="button" href="mind-soul-body-music-room.html">
+RETURN TO DOOR #8
+</a>
+
+<p>Your voice matters. Your expression matters. Your story matters.</p>
+<p>Peace and Love, Family. Your voice is welcome here.</p>
+
+</main>
+
+<script>
+const el = id => document.getElementById(id);
+let stream = null;
+let recorder = null;
+let chunks = [];
+let response = null;
+let responseURL = null;
+let responseName = "";
+let timer = null;
+let deadline = null;
+
+function message(text) {
+  el("status").textContent = text;
+}
+
+function busy(value) {
+  el("recordButton").disabled = value;
+  el("uploadButton").disabled = value;
+}
+
+function releaseCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+  el("camera").srcObject = null;
+}
+
+function clearTimers() {
+  clearInterval(timer);
+  clearTimeout(deadline);
+}
+
+function startOver() {
+  el("preview").pause();
+  el("preview").removeAttribute("src");
+  el("preview").load();
+
+  if (responseURL) URL.revokeObjectURL(responseURL);
+
+  responseURL = null;
+  response = null;
+  el("previewArea").hidden = true;
+  el("permission").checked = false;
+  el("sendButton").disabled = true;
+  el("fileInput").value = "";
+  message("");
+}
+
+function showPreview(file, name) {
+  response = file;
+  responseName = name;
+  responseURL = URL.createObjectURL(file);
+  el("preview").src = responseURL;
+  el("previewArea").hidden = false;
+  el("previewArea").scrollIntoView({behavior:"smooth"});
+  message("Your response is ready to preview.");
+}
+
+async function startRecording() {
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia ||
+      !window.MediaRecorder) {
+    message("Recording is unavailable in this browser. Please record with your device camera and use UPLOAD MY RESPONSE.");
+    return;
+  }
+
+  startOver();
+  busy(true);
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        width: {ideal:640},
+        height: {ideal:480}
+      },
+      audio: true
+    });
+
+    el("camera").srcObject = stream;
+    el("recordingArea").hidden = false;
+    chunks = [];
+
+    recorder = new MediaRecorder(stream, {
+      videoBitsPerSecond: 1000000
+    });
+
+    recorder.ondataavailable = event => {
+      if (event.data.size) chunks.push(event.data);
+    };
+
+    recorder.onstop = () => {
+      clearTimers();
+      const type = recorder.mimeType ||
+        chunks[0]?.type || "video/webm";
+
+      const file = new Blob(chunks, {type:type});
+      const extension = type.includes("mp4") ? "mp4" : "webm";
+
+      releaseCamera();
+      el("recordingArea").hidden = true;
+      busy(false);
+
+      if (file.size) {
+        showPreview(file, "My-Sanctuary-Response." + extension);
+      } else {
+        message("No video was captured. Please try again.");
+      }
+    };
+
+    recorder.start();
+    const started = Date.now();
+
+    el("timer").textContent = "00:00 / 01:00";
+    message("Recording your response...");
+
+    timer = setInterval(() => {
+      const seconds = Math.min(60,
+        Math.floor((Date.now()-started)/1000));
+
+      el("timer").textContent =
+        (seconds === 60 ? "01:00" :
+        "00:" + String(seconds).padStart(2,"0")) +
+        " / 01:00";
+    }, 200);
+
+    deadline = setTimeout(stopRecording, 60000);
+
+  } catch(error) {
+    clearTimers();
+    releaseCamera();
+    busy(false);
+    el("recordingArea").hidden = true;
+    message("Camera or microphone unavailable. Check permissions or upload an existing video.");
+  }
+}
+
+function stopRecording() {
+  clearTimers();
+  if (recorder && recorder.state !== "inactive") {
+    recorder.stop();
+  }
+}
+
+el("fileInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  startOver();
+  busy(true);
+
+  const testVideo = document.createElement("video");
+  const testURL = URL.createObjectURL(file);
+
+  testVideo.preload = "metadata";
+
+  testVideo.onloadedmetadata = () => {
+    const duration = testVideo.duration;
+    URL.revokeObjectURL(testURL);
+    busy(false);
+
+    if (!Number.isFinite(duration) || duration > 60.5) {
+      message("Please select a video that is one minute or shorter.");
+      return;
+    }
+
+    showPreview(file, file.name);
+  };
+
+  testVideo.onerror = () => {
+    URL.revokeObjectURL(testURL);
+    busy(false);
+    message("This video format could not be opened. Please try another video.");
+  };
+
+  testVideo.src = testURL;
+});
+
+function saveResponse() {
+  if (!responseURL) return;
+  const link = document.createElement("a");
+  link.href = responseURL;
+  link.download = responseName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+el("permission").addEventListener("change", () => {
+  el("sendButton").disabled = !el("permission").checked;
+});
+
+function sendResponse() {
+  if (!response || !el("permission").checked) return;
+
+  const subject = "The Voices of the Sanctuary - My Response";
+  const body =
+    "Peace and Love, Sister Halima.\n\n" +
+    "I would like to share my one-minute response.\n\n" +
+    "My name:\n" +
+    "Song or inspiration:\n\n" +
+    "I give permission for the Sanctuary to review my video.\n\n" +
+    "I understand publication requires separate approval.\n\n" +
+    "My video is attached.\n\nPeace and Love.";
+
+  alert("Please attach your saved video manually before sending your email.");
+
+  window.location.href =
+    "mailto:sisterhalimas@yahoo.com?subject=" +
+    encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+}
+
+window.addEventListener("pagehide", () => {
+  clearTimers();
+  releaseCamera();
+});
+</script>
+
+</body>
+</html>
