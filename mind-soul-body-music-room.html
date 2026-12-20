@@ -351,6 +351,206 @@ style="width:100%;border-radius:18px;">
 onclick="saveMyResponse()">
 💾 SAVE MY RESPONSE
 </button>
+ 
+<div id="sanctuarySharing"
+style="background:linear-gradient(145deg,#fff5ed,#f6dce3);
+border:3px double #d7ad65;
+border-radius:22px;
+padding:20px;
+margin:25px auto;
+text-align:center;
+color:#862d53;">
+
+<p style="color:#98702f;
+letter-spacing:2px;font-size:12px;">
+THE SELF-LOVE SANCTUARY
+</p>
+
+<p style="color:#98702f;font-size:24px;">
+✦　🌸　✦
+</p>
+
+<h2 style="font-family:Georgia,serif;">
+THE VOICES OF THE SANCTUARY
+</h2>
+
+<p style="font-family:Georgia,serif;
+font-style:italic;font-size:18px;">
+Your Expression Could Become
+Someone Else's Inspiration.
+</p>
+
+<hr style="border:0;
+border-top:1px solid #d7ad65;
+width:75%;">
+
+<p>Every voice has a story.
+Every expression carries a message.</p>
+
+<p>Would you like to become part of
+our growing collection of voices
+from around the world?</p>
+
+<p>We welcome your singing, dancing,
+poetry, musical expressions
+and personal reflections.</p>
+
+<h3 style="font-family:Georgia,serif;">
+Your Voice Matters.
+<br><br>
+Your Expression Matters.
+<br><br>
+Your Story Matters.
+</h3>
+
+<button type="button"
+onclick="document.getElementById('sanctuaryShareForm').hidden=false;">
+💌 SHARE MY RESPONSE
+</button>
+
+<button type="button"
+onclick="document.getElementById('sanctuaryShareForm').hidden=true;
+document.getElementById('sanctuaryPrivateMessage').hidden=false;">
+KEEP THIS MOMENT FOR MYSELF
+</button>
+
+<p id="sanctuaryPrivateMessage" hidden>
+Your beautiful memory belongs to you.
+Thank you for spending this moment
+with yourself.
+</p>
+
+<div id="sanctuaryShareForm" hidden
+style="background:#fff9f3;
+border:1px solid #d7ad65;
+border-radius:15px;
+padding:15px;
+margin-top:20px;">
+
+<h3>SHARE YOUR EXPRESSION</h3>
+
+<p>Save your recording first,
+or choose a video you already have.</p>
+
+<p>Your name or chosen display name:</p>
+
+<input id="sanctuaryDisplayName"
+type="text"
+aria-label="Your name or chosen display name"
+style="box-sizing:border-box;width:95%;
+padding:10px;border:1px solid #d7ad65;
+border-radius:8px;">
+
+<p>Tell us what inspired your expression:</p>
+
+<textarea id="sanctuaryInspiration"
+aria-label="What inspired your expression"
+rows="4"
+style="box-sizing:border-box;width:95%;
+padding:10px;border:1px solid #d7ad65;
+border-radius:8px;"></textarea>
+
+<p style="text-align:left;line-height:1.6;">
+<label>
+<input type="checkbox"
+id="sanctuaryReviewPermission">
+I voluntarily give the Sanctuary
+permission to privately review my video.
+I understand that public sharing
+requires separate permission.
+</label>
+</p>
+
+<p style="font-size:14px;">
+Please submit only material you have
+permission to share. Music rights may
+require additional approval before
+public presentation.
+</p>
+
+<button type="button"
+onclick="prepareSanctuaryEmail()">
+💌 PREPARE MY EMAIL
+</button>
+
+<p style="font-size:14px;">
+Your email application will open.
+Please attach your saved video
+before sending your email.
+</p>
+
+<p id="sanctuaryShareStatus"
+role="status"></p>
+
+</div>
+
+<p style="font-style:italic;">
+Your choice will always be respected.
+</p>
+
+<p style="color:#98702f;">
+✦　🌸　✦
+</p>
+
+<p style="font-weight:bold;">
+Peace and Love, Family.
+Your voice is welcome here.
+</p>
+
+</div>
+
+<script>
+function prepareSanctuaryEmail() {
+
+  const permission =
+    document.getElementById('sanctuaryReviewPermission');
+
+  const status =
+    document.getElementById('sanctuaryShareStatus');
+
+  if (!permission.checked) {
+    status.textContent =
+      'Please confirm permission for private review first.';
+    return;
+  }
+
+  const name =
+    document.getElementById('sanctuaryDisplayName')
+    .value.trim() || 'Sanctuary Visitor';
+
+  const inspiration =
+    document.getElementById('sanctuaryInspiration')
+    .value.trim();
+
+  const subject =
+    'The Voices of the Sanctuary - My Response';
+
+  const body = [
+    'Peace and Love, Sanctuary Family!',
+    '',
+    'Name: ' + name,
+    '',
+    'What inspired my expression:',
+    inspiration,
+    '',
+    'I voluntarily give permission for private review.',
+    'Public presentation requires separate permission.',
+    '',
+    'I will attach my video before sending.',
+    '',
+    'Peace and Love.'
+  ].join('\n');
+
+  status.textContent =
+    'Remember to attach your video before sending.';
+
+  window.location.href =
+    'mailto:sisterhalimas@yahoo.com?subject=' +
+    encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(body);
+}
+</script>
+
 
 </div>
 
