@@ -111,16 +111,147 @@ document.addEventListener('click', event => {
   </div>
 
   <div style="flex:1 1 300px;min-width:0;">
-    <h3>YOUR PERFORMANCE</h3>
+  
+<div style="background:linear-gradient(145deg,#fff5ed,#f6dce3);
+border:2px solid #d7ad65;
+border-radius:22px;
+padding:18px;
+text-align:center;
+color:#862d53;">
 
-    <video id="responseCamera"
-      autoplay muted playsinline
-      style="width:100%;background:#30232b;border-radius:18px;">
-    </video>
+<p style="color:#98702f;letter-spacing:2px;
+font-size:12px;">
+THE SELF-LOVE SANCTUARY
+</p>
 
-    <button type="button" onclick="activateResponseCamera()">
-      🎥 ACTIVATE MY CAMERA
-    </button>
+<h2 style="font-family:Georgia,serif;color:#862d53;">
+✦ THE STAR WITHIN YOU ✦
+</h2>
+
+<p style="font-family:Georgia,serif;
+font-style:italic;font-size:18px;">
+You Don't Need an Audience to Shine.
+</p>
+
+<div style="position:relative;
+background:linear-gradient(135deg,
+#8b5b21,#ffe5a0,#bd883b,#f8d88a,#906027);
+padding:12px;
+border:3px double #98702f;
+border-radius:16px;
+box-shadow:0 5px 18px #b8788855;">
+
+<div style="position:relative;
+background:#38252f;
+border:3px double #ffe5a0;
+border-radius:8px;
+overflow:hidden;">
+
+<video id="responseCamera"
+autoplay muted playsinline
+style="display:block;width:100%;
+min-height:180px;
+background:#38252f;">
+</video>
+
+<div id="starStageWelcome"
+style="position:absolute;inset:0;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+color:#ffe5a0;
+pointer-events:none;
+font-family:Georgia,serif;">
+
+<span style="font-size:32px;">✦</span>
+
+<p style="font-size:20px;margin:8px;">
+A Star Is Waiting to Appear
+</p>
+
+<p style="font-size:13px;color:#f6dce2;">
+Your personal stage awaits you.
+</p>
+
+</div>
+</div>
+
+<span style="position:absolute;top:0;left:0;
+font-size:25px;pointer-events:none;">🌸</span>
+
+<span style="position:absolute;top:0;right:0;
+font-size:25px;pointer-events:none;">🌸</span>
+
+<span style="position:absolute;bottom:0;left:0;
+font-size:25px;pointer-events:none;">🌸</span>
+
+<span style="position:absolute;bottom:0;right:0;
+font-size:25px;pointer-events:none;">🌸</span>
+
+<div style="background:linear-gradient(90deg,
+#d7ad65,#ffe5a0,#d7ad65);
+color:#56321d;
+border:1px solid #98702f;
+border-radius:6px;
+margin:8px auto 0;
+padding:7px;
+font-family:Georgia,serif;
+font-weight:bold;
+font-size:13px;">
+THIS MOMENT IS YOURS
+</div>
+
+</div>
+
+<br>
+
+<button type="button"
+onclick="activateResponseCamera()">
+🎥 ACTIVATE MY CAMERA
+</button>
+
+<h3 style="font-family:Georgia,serif;
+font-style:italic;color:#862d53;">
+So I Can See the Star Within Me!
+</h3>
+
+<p style="font-size:18px;font-weight:bold;">
+Look at you! You are the star of this moment.
+</p>
+
+<p>Sing • Dance • Smile • Express Yourself</p>
+
+<p>No judgment. No competition.</p>
+
+<h3 style="font-family:Georgia,serif;">
+Just You, Enjoying You.
+</h3>
+
+<p style="color:#98702f;">✦　🌸　✦</p>
+
+<p>You do not have to record anything.
+Enjoy this beautiful moment with yourself.</p>
+
+</div>
+
+<script>
+document.getElementById('responseCamera')
+.addEventListener('playing', function() {
+  document.getElementById('starStageWelcome')
+  .style.display = 'none';
+});
+
+document.addEventListener('click', function() {
+  setTimeout(function() {
+    const camera = document.getElementById('responseCamera');
+
+    if (!camera.srcObject || !camera.srcObject.active) {
+      document.getElementById('starStageWelcome')
+      .style.display = 'flex';
+    }
+  }, 300);
+});
+</script>
+
 
     
 <p id="cameraMessage"></p>
