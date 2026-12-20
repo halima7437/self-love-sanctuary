@@ -18,7 +18,95 @@ box-shadow:inset 0 0 0 5px #8b1646,0 8px 18px #5b16352b}.card{padding:0;overflow
 <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start;">
 
   <div style="flex:1 1 300px;min-width:0;">
-    <h3>YOUR MUSIC</h3>
+    
+<h3>YOUR MUSIC</h3>
+
+<div style="background:#fff0e8;
+border:2px solid #d7ad65;
+border-radius:18px;
+padding:15px;
+margin:15px auto;
+text-align:center;
+color:#862d53;">
+
+<h3>YOUR BACKGROUND MUSIC</h3>
+
+<p>Adjust the music to complement your performance.</p>
+
+<p id="musicVolumeDisplay"
+style="font-size:26px;font-weight:bold;">
+35%
+</p>
+
+<input type="range"
+id="musicVolume"
+aria-label="Background music volume"
+min="0" max="100" value="35"
+style="width:90%;accent-color:#862d53;"
+oninput="adjustMusicVolume(this.value)">
+
+<div style="display:flex;gap:8px;
+justify-content:center;flex-wrap:wrap;">
+
+<button type="button"
+onclick="adjustMusicVolume(20)">
+SOFT
+</button>
+
+<button type="button"
+onclick="adjustMusicVolume(50)">
+MEDIUM
+</button>
+
+<button type="button"
+onclick="adjustMusicVolume(100)">
+FULL
+</button>
+
+</div>
+
+<p><em>Let the music support your voice,
+not overpower it.</em></p>
+
+</div>
+
+<script>
+let sanctuaryMusicVolume = 35;
+
+function adjustMusicVolume(value) {
+  sanctuaryMusicVolume = Number(value);
+
+  document.getElementById('musicVolume').value =
+    sanctuaryMusicVolume;
+
+  document.getElementById('musicVolumeDisplay').textContent =
+    sanctuaryMusicVolume + '%';
+
+  applySanctuaryMusicVolume();
+}
+
+function applySanctuaryMusicVolume() {
+  try {
+    if (typeof player !== 'undefined' &&
+        player &&
+        typeof player.setVolume === 'function') {
+
+      player.setVolume(sanctuaryMusicVolume);
+    }
+  } catch (error) {
+    // Wait until the YouTube player is ready.
+  }
+}
+
+document.addEventListener('click', event => {
+  if (event.target.closest('#begin')) {
+    [500, 1500, 3000, 5000].forEach(delay => {
+      setTimeout(applySanctuaryMusicVolume, delay);
+    });
+  }
+});
+</script>
+
     <div class="player" id="playerWrap"></div>
   </div>
 
