@@ -919,4 +919,71 @@ el('begin').onclick=()=>{el('mystery').hidden=true;el('listen').hidden=false;el(
 el('finished').onclick=()=>{if(player){try{player.pauseVideo()}catch(e){}}finish()};el('again').onclick=reset;
 CARD_IMAGES.forEach((src,i)=>{const c=document.createElement('button');c.className='card';c.type='button';c.style.margin='0';c.setAttribute('aria-label','Choose mystery card '+(i+1));const img=document.createElement('img');img.src=src;img.alt='Sanctuary picture card '+(i+1);c.append(img);c.onclick=selectSong;el('cards').append(c)});
 remaining=songs.slice();
-</script><script src="https://www.youtube.com/iframe_api"></script></body></html>
+</script><script src="https://www.youtube.com/iframe_api"></script> 
+<!-- SANCTUARY TALKING PLAQUE AUDIO CONTROL -->
+
+<script>
+
+function playSanctuaryPlaque(audioId) {
+
+  const voice = document.getElementById(audioId);
+
+  if (!voice) return;
+
+  if (!voice.paused) {
+    voice.pause();
+    return;
+  }
+
+  document.querySelectorAll('audio').forEach(audio => {
+    if (audio !== voice) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  });
+
+  try {
+    if (typeof player !== 'undefined' &&
+        player &&
+        typeof player.pauseVideo === 'function') {
+      player.pauseVideo();
+    }
+  } catch (error) {}
+
+  voice.currentTime = 0;
+
+  voice.play().catch(() => {
+    alert('Please click the picture again to listen.');
+  });
+}
+
+document.addEventListener('play', function(event) {
+
+  if (event.target.tagName !== 'AUDIO') return;
+
+  document.querySelectorAll('audio').forEach(audio => {
+    if (audio !== event.target) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  });
+
+}, true);
+
+document.addEventListener('click', function(event) {
+
+  if (event.target.closest('#again')) {
+    document.querySelectorAll('audio').forEach(audio => {
+      audio.pause();
+      audio.currentTime = 0;
+    });
+  }
+
+}, true);
+
+</script>
+
+<!-- END SANCTUARY TALKING PLAQUE AUDIO CONTROL -->
+
+</body></html>
+  
