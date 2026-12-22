@@ -111,7 +111,77 @@ document.addEventListener('click', event => {
   </div>
 
   <div style="flex:1 1 300px;min-width:0;">
-  
+ 
+<!-- THE STAR WITHIN YOU — TALKING PLAQUE -->
+
+<div style="max-width:720px;margin:0 auto 20px;text-align:center;">
+
+<button type="button"
+id="starNarrationButton"
+aria-label="Play The Star Within You narration"
+onclick="playStarWithinNarration()"
+style="display:block;width:100%;padding:0;margin:0;
+border:3px solid #d7ad65;border-radius:18px;
+overflow:hidden;background:#fff4e9;cursor:pointer;">
+
+<img src="THE%20STAR%20WITHIN%20YOU.png"
+alt="The Star Within You. Click the picture to listen."
+style="display:block;width:100%;height:auto;">
+
+</button>
+
+<audio id="starWithinNarration"
+preload="none"
+src="THE%20STAR%20WITHIN%20YOU%21.mp3"></audio>
+
+<p id="starNarrationStatus"
+role="status"
+style="color:#862d53;font-size:14px;margin:8px auto;">
+Click the picture to hear your Sanctuary welcome.
+</p>
+
+</div>
+
+<script>
+function playStarWithinNarration() {
+  const voice = document.getElementById('starWithinNarration');
+  const status = document.getElementById('starNarrationStatus');
+
+  if (voice.paused) {
+    try {
+      if (typeof player !== 'undefined' &&
+          player &&
+          typeof player.pauseVideo === 'function') {
+        player.pauseVideo();
+      }
+    } catch (error) {}
+
+    voice.currentTime = 0;
+
+    voice.play().then(() => {
+      status.textContent =
+        'Playing your Sanctuary welcome. Click again to pause.';
+    }).catch(() => {
+      status.textContent =
+        'Unable to play this narration. Please try again.';
+    });
+
+  } else {
+    voice.pause();
+    status.textContent =
+      'Narration paused. Click the picture to listen again.';
+  }
+}
+
+document.getElementById('starWithinNarration')
+.addEventListener('ended', function() {
+  document.getElementById('starNarrationStatus').textContent =
+    'Welcome Home. Click the picture to listen again.';
+});
+</script>
+
+<!-- END THE STAR WITHIN YOU TALKING PLAQUE -->
+ 
 <div style="background:linear-gradient(145deg,#fff5ed,#f6dce3);
 border:2px solid #d7ad65;
 border-radius:22px;
